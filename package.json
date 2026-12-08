@@ -1,0 +1,22 @@
+{
+  "name": "tiktok-intel",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Content + Commerce Intelligence platform for TikTok Shop Vietnam (Cloudflare Workers + D1 + Nuxt 3)",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @tiktok-intel/api dev",
+    "dev:web": "pnpm --filter @tiktok-intel/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:migrate:local": "pnpm --filter @tiktok-intel/api exec wrangler d1 migrations apply tiktok-intel-db --local",
+    "db:seed:local": "pnpm --filter @tiktok-intel/api exec wrangler d1 execute tiktok-intel-db --local --file=../../scripts/seed-local.sql"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

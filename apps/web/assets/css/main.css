@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-canvas: #f4f5f2;
+  --surface-panel: #ffffff;
+  --surface-rail: #101614;
+  --surface-subtle: #eceee9;
+  --ink-primary: #111715;
+  --ink-secondary: #4e5955;
+  --ink-muted: #76817d;
+  --accent-jade: #0d7a6f;
+  --accent-jade-hover: #0a635a;
+  --accent-jade-soft: #e6f4f2;
+  --accent-signal: #e11d48;
+  --border-hairline: #e1e4de;
+}
+
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent-jade);
+  color: #ffffff;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-jade);
+  outline-offset: 2px;
+}
+
+.num-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+}

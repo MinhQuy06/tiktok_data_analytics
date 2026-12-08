@@ -1,0 +1,31 @@
+name = "tiktok-intel-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+DATA_PROVIDER_MODE = "mock"
+TIKTODAY_BASE_URL = "https://api.tiktoday.example/v1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tiktok-intel-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "../../migrations"
+
+[[r2_buckets]]
+binding = "EXPORTS_BUCKET"
+bucket_name = "tiktok-intel-exports"
+
+[[queues.producers]]
+queue = "snapshot-ingest-queue"
+binding = "SNAPSHOT_QUEUE"
+
+[[queues.consumers]]
+queue = "snapshot-ingest-queue"
+max_batch_size = 5
+max_batch_timeout = 10
+
+[triggers]
+# 02:00 Asia/Ho_Chi_Minh = 19:00 UTC (Report Figure 3)
+crons = ["0 19 * * *"]

@@ -1,0 +1,19 @@
+# Copy to apps/api/.dev.vars for local `wrangler dev`
+# NEVER commit .dev.vars or real API keys to Git.
+
+# Provider mode: "mock" (default when developing without API key) | "tiktoday"
+DATA_PROVIDER_MODE=mock
+
+# TikToday API (https://developers.tiktoday.vn)
+TIKTODAY_BASE_URL=https://openapi.tiktoday.vn
+TIKTODAY_API_KEY=
+
+# Optional fallback / Phase 2 providers
+APIFY_API_TOKEN=
+LLM_API_KEY=
+
+# Auth & Payment Webhook Security
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+SESSION_SECRET=dev-local-session-secret-change-me
+PAYMENT_WEBHOOK_SECRET=dev-local-webhook-secret-change-me
